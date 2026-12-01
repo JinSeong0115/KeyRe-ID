@@ -32,7 +32,7 @@ KeyRe-ID is a keypoint-guided Transformer framework for video-based person re-id
 
 ## Results
 
-Mean ± standard deviation over three seeds (1234 / 5678 / 9012), obtained with the released weights and `tools/test.py`.
+Mean ± standard deviation over three seeds (1234 / 5678 / 9012), obtained using the trained models and `tools/test.py`.
 
 | Dataset | mAP | Rank-1 |
 |---|---|---|
@@ -81,9 +81,9 @@ python tools/extract_keypoints.py --data_root /path/to/MARS --output_dir /path/t
 
 The reference part maps are rendered from these files on the fly during training.
 
-## Pretrained weights
+## Pretrained Weights
 
-Download `KeyRe-ID_weights.zip` from [Google Drive](https://drive.google.com/drive/folders/12uYQ-2m7Yz60Kjxc0GlNp-QN5F_TGCKB) and unzip it in the repository root (`unzip KeyRe-ID_weights.zip`):
+The pretrained model weights are available on [Google Drive](https://drive.google.com/drive/folders/12uYQ-2m7Yz60Kjxc0GlNp-QN5F_TGCKB). However, access to the weights is currently restricted during the paper review process. They will be made publicly accessible once the review process is completed.
 
 ```
 weights/
@@ -97,12 +97,14 @@ For training, download the ImageNet-21K ViT-B/16 weights from [timm](https://git
 
 ## Evaluation
 
+To evaluate a trained model, run:
+
 ```bash
 python tools/test.py --dataset MARS --data_root /path/to/MARS \
-    --weights weights/MARS/keyreid_mars_seed1234.pth
+    --weights /path/to/your_checkpoint.pth
 ```
 
-`--dataset` is one of `MARS`, `DukeMTMC-VideoReID`, `iLIDS-VID`, `PRID-2011`. `scripts/eval_all.sh` evaluates every released checkpoint.
+`--dataset` is one of `MARS`, `DukeMTMC-VideoReID`, `iLIDS-VID`, `PRID-2011`.
 
 At inference each tracklet is cut into consecutive non-overlapping 4-frame clips, the last one padded by repeating its own frames. The clip embeddings are averaged, and tracklets are ranked by the Euclidean distance between their 3,840-d descriptors (Eq. 17 of the paper).
 
